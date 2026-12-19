@@ -1,4 +1,23 @@
-# Logs
+# 白名单：只跟踪站点实际运行所需的文件与目录，其余一律忽略
+/*
+!/.gitignore
+!/index.html
+!/server.js
+!/package.json
+!/scripts/
+!/docs/
+!/static/
+!/LICENSE
+!/README.md
+!/readme/
+
+# 依赖与构建产物（零构建，正常情况下不会出现）
+node_modules
+dist
+dist-ssr
+*.local
+
+# 日志
 logs
 *.log
 npm-debug.log*
@@ -7,12 +26,7 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
+# 编辑器与系统文件
 .vscode/*
 !.vscode/extensions.json
 .idea
@@ -22,8 +36,4 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
-/fonts
-public/fonts/*/*
-public/*.*
-!public/fonts/RoGSans/font.css
+.trae-html-share-packages

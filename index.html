@@ -1,91 +1,157 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN" class="mdui-theme-dark" data-font-lang="zh_hans">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" type="text/css" href="fonts/RoGSans/font.css" />
-  <link rel="stylesheet" type="text/css" href="fonts/GlowSans/font.css" />
-  <title class="i18n" data-i18n="title">Blue Archive Logo Generator</title>
+  <meta name="description" content="输入左右两段文字，生成蔚蓝档案风格的标题图片。" />
+  <meta name="keywords" content="Blue Archive,Logo,蔚蓝档案标题生成器" />
+  <meta name="robots" content="index, follow" />
+  <script src="/static/js/clarity.js"></script>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+  <title>蔚蓝档案标题生成器 - Minecraft(我的世界)MCNeko中文论坛</title>
+  <link rel="canonical" href="https://www.mcneko.com/tools/balogo/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="蔚蓝档案标题生成器" />
+  <meta property="og:url" content="https://www.mcneko.com/tools/balogo/" />
+  <meta property="og:title" content="蔚蓝档案标题生成器 - Minecraft(我的世界)MCNeko中文论坛" />
+  <meta property="og:description" content="输入左右两段文字，生成蔚蓝档案风格的标题图片。" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="蔚蓝档案标题生成器 - Minecraft(我的世界)MCNeko中文论坛" />
+  <meta name="twitter:description" content="输入左右两段文字，生成蔚蓝档案风格的标题图片。" />
+  <script id="structuredData" type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"蔚蓝档案标题生成器","url":"https://www.mcneko.com/tools/balogo/","description":"输入左右两段文字，生成蔚蓝档案风格的标题图片。","applicationCategory":"DesignApplication","operatingSystem":"Web","isAccessibleForFree":true,"inLanguage":["zh-CN","zh-TW","yue-Hant-HK","lzh-Hant","lzh-Hans","ja-JP","ko-KR","en-US","ru-RU","id-ID","de-DE"]}</script>
+  <link rel="preconnect" href="https://cdn.jsdmirror.com" />
+  <link rel="preconnect" href="https://gstatic.aby.pub" crossorigin />
+  <link rel="preconnect" href="https://fontsapi.zeoseven.com" crossorigin />
+  <!-- 画布名牌用的字体（RoGSans / GlowSans / 韩文回退字体）不在 HTML 里引样式表，
+       由 static/js/render/loadFont.js 抓取改写后注入（字体名与 canvas.js 里的字体串对应） -->
+  <!-- MDUI 2 组件库：与其它工具统一（jsdmirror CDN + 同步 global 脚本 + 内联主题色） -->
+  <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/mdui@2/mdui.css" />
+  <link rel="stylesheet" href="https://gstatic.aby.pub/css2?family=Material+Symbols+Outlined:FILL@0..1&display=swap" />
+  <script src="https://cdn.jsdmirror.com/npm/mdui@2/mdui.global.js"></script>
+  <script>mdui.setColorScheme('#ff9800');</script>
+  <script src="./static/js/tooltip-clamp.js"></script>
+  <link rel="stylesheet" href="./static/css/fonts.css" />
+  <link rel="stylesheet" href="./static/css/style.css" />
 </head>
 
 <body>
-  <header>
-    <h1 class="i18n mt-24 mb-20 text-center font-bold" data-i18n="heading">BlueArchive-Style Logo Generator</h1>
-  </header>
-  <section class="canvas-wrapper flex place-content-center">
-    <div class="relative my-auto">
-      <canvas id="canvas" height="250" width="900"></canvas>
-      <div id='loading' class="absolute w-full h-full top-0 left-0 backdrop-blur-sm bg-slate-400/5 z-50 hidden">
-        <div class="flex place-content-center h-full">
-          <span class="loading loading-spinner loading-lg mx-auto"></span>
-        </div>
+  <mdui-top-app-bar class="topbar" scroll-behavior="elevate">
+    <mdui-top-app-bar-title class="brand" data-i18n="heading">蔚蓝档案标题生成器</mdui-top-app-bar-title>
+    <div class="bar-spacer"></div>
+    <div class="topbar-actions"></div>
+  </mdui-top-app-bar>
+
+  <main class="page">
+    <section class="intro">
+      <div class="intro-copy">
+        <div class="eyebrow" data-i18n="eyebrow">BLUE ARCHIVE STYLE LOGO</div>
+        <h1 data-i18n="heading">蔚蓝档案标题生成器</h1>
       </div>
-    </div>
-  </section>
-  <section class="w-full mx-auto my-6 flex flex-col sm:w-[32rem]">
-    <div class="flex justify-center my-4 px-2">
-      <input id="textL" type="text" placeholder="Type here" value="Blue"
-        class="input input-bordered input-md input-primary mr-1 w-40 max-w-[14rem] flex-1" />
-      <input id="textR" type="text" placeholder="Type here" value="Archive"
-        class="input input-bordered input-md input-secondary ml-1 w-40 max-w-[14rem] flex-1" />
-    </div>
-    <div class="my-2">
-      <label class="cursor-pointer label justify-start mx-10">
-        <input type="checkbox" class="toggle toggle-primary" id="transparent" />
-        <span class="i18n label-text text-base ml-4 mr-16" data-i18n="transparent-background">Transparent
-          Background</span>
-      </label>
-    </div>
-    <div class="mx-6 my-4">
-      <div class="collapse collapse-arrow bg-base-100">
-        <input type="checkbox" />
-        <div class="i18n collapse-title font-medium" data-i18n="advance">Advance settings</div>
-        <div class="collapse-content">
-          <div class="i18n" data-i18n="halo-cross">Halo & Cross position</div>
-          <div class="flex justify-evenly my-4">
-            <span class="flex-1"><span class="mr-2">X</span><input type="number" placeholder="Type here" value="-15"
-                class="input input-bordered input-sm input-primary w-32 mr-2" id="graphX" /></span>
-            <span class="flex-1"><span class="mr-2">Y</span><input type="number" placeholder="Type here" value="0"
-                class="input input-bordered input-sm input-primary w-32" id="graphY" /></span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="flex justify-evenly my-4">
-      <span><button class="i18n btn btn-primary" id="save" data-i18n="save">Save</button></span>
-      <span><button class="i18n btn btn-primary" id="copy" data-i18n="copy">Copy</button></span>
-    </div>
-    <label class="swap cursor-default">
-      <input type="checkbox" disabled id="message-switch" />
-      <div class="alert alert-success swap-on">
-        <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-        <span class="i18n font-medium" data-i18n="copy-success">Image copied</span>
-      </div>
-    </label>
-  </section>
-  <footer>
-    <section class="w-full mx-auto my-8 sm:w-96 px-4">
-      <h2 class="i18n text-2xl font-bold leading-loose" data-i18n="font-title">Used Fonts</h2>
-      <ul class="list-disc leading-relaxed text-lg font-normal mb-8 px-6">
-        <li>
-          <span class="i18n" data-i18n="main-font">Main font: </span>
-          <a href="https://www.morisawa.co.jp/fonts/specimen/1646" target="_blank">RoG2サンセリフStd B</a>
-        </li>
-        <li>
-          <span class="i18n" data-i18n="fallback-font">Fallback font: </span>
-          <a href="https://github.com/welai/glow-sans" target="_blank" class="i18n" data-i18n="glow">Wêlai Glow Sans</a>
-        </li>
-      </ul>
-      <h2 class="i18n text-2xl font-bold leading-loose" data-i18n="github-repo">GitHub repo</h2>
-      <a href="https://github.com/nulla2011/Bluearchive-logo" target="_blank"
-        class="text-md">https://github.com/nulla2011/Bluearchive-logo</a>
     </section>
+
+    <section class="workspace">
+      <div class="preview-column">
+        <mdui-card class="panel" variant="outlined">
+          <div class="canvas-wrapper">
+            <canvas id="canvas" height="250" width="900"></canvas>
+            <div id="loading" class="canvas-loading hide" role="status" aria-live="polite">
+              <mdui-circular-progress></mdui-circular-progress>
+            </div>
+          </div>
+        </mdui-card>
+
+        <mdui-card class="panel" variant="outlined">
+          <div class="text-fields">
+            <mdui-text-field id="textL" variant="outlined" label="左侧文字" value="Blue"
+              data-i18n-label="leftText" clearable></mdui-text-field>
+            <mdui-text-field id="textR" variant="outlined" label="右侧文字" value="Archive"
+              data-i18n-label="rightText" clearable></mdui-text-field>
+          </div>
+          <div class="switch-row">
+            <span data-i18n="transparentBackground">透明背景</span>
+            <mdui-switch id="transparent"></mdui-switch>
+          </div>
+          <mdui-collapse accordion>
+            <mdui-collapse-item value="advance">
+              <span class="collapse-header" slot="header">
+                <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+                <span data-i18n="advance">高级设置</span>
+              </span>
+              <div class="advance-body">
+                <p class="panel-hint" data-i18n="haloCross">光环位置微调</p>
+                <div class="offset-fields">
+                  <mdui-text-field id="graphX" variant="outlined" type="number" label="水平偏移" value="-15"
+                    data-i18n-label="offsetX"></mdui-text-field>
+                  <mdui-text-field id="graphY" variant="outlined" type="number" label="垂直偏移" value="0"
+                    data-i18n-label="offsetY"></mdui-text-field>
+                </div>
+              </div>
+            </mdui-collapse-item>
+          </mdui-collapse>
+        </mdui-card>
+      </div>
+
+      <aside class="right">
+        <mdui-card class="panel" variant="outlined">
+          <h2 class="section-title">
+            <span class="material-symbols-outlined" aria-hidden="true">download</span>
+            <span data-i18n="save">保存</span>
+          </h2>
+          <div class="form-actions">
+            <mdui-button id="save" variant="filled" full-width>
+              <span class="material-symbols-outlined" slot="icon" aria-hidden="true">download</span>
+              <span data-i18n="save">保存</span>
+            </mdui-button>
+            <mdui-button id="copy" variant="tonal" full-width>
+              <span class="material-symbols-outlined" slot="icon" aria-hidden="true">content_copy</span>
+              <span data-i18n="copy">复制</span>
+            </mdui-button>
+          </div>
+        </mdui-card>
+
+        <mdui-card class="panel" variant="outlined">
+          <h2 class="section-title">
+            <span class="material-symbols-outlined" aria-hidden="true">text_fields</span>
+            <span data-i18n="fontTitle">使用的字体</span>
+          </h2>
+          <ul class="font-list">
+            <li>
+              <span data-i18n="mainFont">主要字体：</span>
+              <a href="https://www.morisawa.co.jp/fonts/specimen/1646" target="_blank"
+                rel="noopener noreferrer">RoG2サンセリフStd B</a>
+            </li>
+            <li>
+              <span data-i18n="fallbackFont">Fallback 字体：</span>
+              <a href="https://github.com/welai/glow-sans" target="_blank" rel="noopener noreferrer"
+                data-i18n="glow">未来荧黑</a>
+            </li>
+          </ul>
+        </mdui-card>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a class="footer-link" href="https://qm.qq.com/q/ToZtPXNRGS" target="_blank" rel="noopener noreferrer"
+        data-i18n="qqGroup">QQ群组</a>
+      <span class="footer-sep" aria-hidden="true">|</span>
+      <a class="footer-link" href="/tools/" data-i18n="moreTools">更多工具</a>
+      <span class="footer-sep" aria-hidden="true">|</span>
+      <a class="footer-link" href="https://github.com/nulla2011/Bluearchive-logo" target="_blank"
+        rel="noopener noreferrer" data-i18n="githubRepo" data-i18n-aria-label="githubRepo"
+        data-i18n-title="githubRepo" aria-label="GitHub(原版)" title="GitHub(原版)">GitHub(原版)</a>
+      <span class="footer-sep" aria-hidden="true">|</span>
+      <a class="footer-link" href="https://github.com/MCNeko-Forum/bluearchive-logo" target="_blank"
+        rel="noopener noreferrer" data-i18n="githubRepoFork" data-i18n-aria-label="githubRepoFork"
+        data-i18n-title="githubRepoFork" aria-label="GitHub(改版)" title="GitHub(改版)">GitHub(改版)</a>
+    </div>
+    <div class="footer-operated" data-i18n-html="footerOperated">由 <a href="https://meowco.cn" target="_blank" rel="nofollow noopener">MeowcoQAQ</a> 运营</div>
   </footer>
-  <script type="module" src="/src/main.ts"></script>
+
+  <script type="module" src="./static/js/app.js"></script>
 </body>
 
 </html>
