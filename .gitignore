@@ -1,11 +1,13 @@
 # 白名单：只跟踪站点实际运行所需的文件与目录，其余一律忽略
+# 测试文件、内部方案文档与构建脚本不在白名单内，不会提交
 /*
 !/.gitignore
 !/index.html
 !/server.js
 !/package.json
 !/scripts/
-!/docs/
+/scripts/*
+!/scripts/http-redirect.mjs
 !/static/
 !/LICENSE
 !/README.md
