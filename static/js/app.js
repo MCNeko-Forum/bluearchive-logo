@@ -10,5 +10,6 @@
 import './app/theme.js';
 import './core/dom.js';
 import './i18n/mdui-locale.js';
+import './i18n/meme-credit.js';
 import './ui/collapse.js';
 import './app/bootstrap.js';
