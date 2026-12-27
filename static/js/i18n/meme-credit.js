@@ -1,6 +1,6 @@
 // 梗体中文署名提示：当前语言为 zh_meme 时在底栏显示翻译来源，切走时隐藏。
 // 链接为 nofollow，全部由 JS 动态创建，不改 index.html。
-import { getLanguage, onLanguageChange } from './i18n/i18n.js';
+import { getLanguage, onLanguageChange } from './i18n.js';
 
 const ID = 'memeCredit';
 
